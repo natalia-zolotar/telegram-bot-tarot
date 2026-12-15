@@ -4,6 +4,11 @@ from openai import OpenAI
 
 def get_client():
     key = os.getenv("OPENROUTER_API_KEY")
+
+    print("API KEY EXISTS:", bool(key))
+    print("API KEY PREFIX:", key[:12] if key else None)
+    print("API KEY LENGTH:", len(key) if key else 0)
+    
     if not key:
         raise RuntimeError("OPENROUTER_API_KEY is missing")
 
