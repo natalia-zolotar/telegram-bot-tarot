@@ -1,19 +1,19 @@
 import os
 from openai import OpenAI
-
+MODEL = "gemini-3.8-flash"
 
 def get_client():
-    key = os.getenv("OPENROUTER_API_KEY")
+    key = os.getenv("GEMINI_API_KEY")
 
     print("API KEY EXISTS:", bool(key))
     print("API KEY PREFIX:", key[:12] if key else None)
     print("API KEY LENGTH:", len(key) if key else 0)
     
     if not key:
-        raise RuntimeError("OPENROUTER_API_KEY is missing")
+        raise RuntimeError("GEMINI_API_KEY is missing")
 
     return OpenAI(
-        base_url="https://openrouter.ai/api/v1",
+        base_url="https://generativelanguage.googleapis.com/v1beta/openai/",
         api_key=key
     )
 
@@ -42,7 +42,7 @@ def generate_card_description(card_title: str, spread_type: str) -> str:
     client = get_client()
 
     response = client.chat.completions.create(
-        model="qwen/qwen-2.5-coder-32b-instruct",
+        model=MODEL,
         messages=[{"role": "user", "content": prompt}],
         temperature=0.3
     )
@@ -118,7 +118,7 @@ def generate_three_cards_description(card_titles: list[str], spread_type: str) -
     client = get_client()
 
     response = client.chat.completions.create(
-        model="qwen/qwen-2.5-coder-32b-instruct",
+        model=MODEL,
         messages=[{"role": "user", "content": prompt}],
         temperature=0.3
     )
