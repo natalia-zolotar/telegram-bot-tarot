@@ -9,6 +9,7 @@ from image_utils import generate_cards_image
 from ai_descriptions import generate_card_description, generate_three_cards_description
 
 BOT_TOKEN = os.getenv("BOT_TOKEN")
+print("TOKEN:", len(BOT_TOKEN or ""), (BOT_TOKEN or "")[-4:], flush=True)
 bot = telebot.TeleBot(BOT_TOKEN)
 
 settings = {
