@@ -4,10 +4,6 @@ MODEL = "gemini-3.8-flash"
 
 def get_client():
     key = os.getenv("GEMINI_API_KEY")
-
-    print("API KEY EXISTS:", bool(key))
-    print("API KEY PREFIX:", key[:12] if key else None)
-    print("API KEY LENGTH:", len(key) if key else 0)
     
     if not key:
         raise RuntimeError("GEMINI_API_KEY is missing")
